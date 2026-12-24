@@ -4,15 +4,15 @@ import { colorize, colorizeToArray } from '../lib/colorize.js';
 
 describe('colorizeToArray', () => {
   it("should return ' <value>' for a scalar value", () => {
-    expect([' 42']).toEqual(colorizeToArray(42));
+    expect(colorizeToArray(42)).toEqual([' 42']);
   });
 
   it("should return ' <value>' for 'null' value", () => {
-    expect([' null']).toEqual(colorizeToArray(null));
+    expect(colorizeToArray(null)).toEqual([' null']);
   });
 
   it("should return ' <value>' for 'false' value", () => {
-    expect([' false']).toEqual(colorizeToArray(false));
+    expect(colorizeToArray(false)).toEqual([' false']);
   });
 
   it("should return '-<old value>', '+<new value>' for a scalar diff", () => {
@@ -20,7 +20,8 @@ describe('colorizeToArray', () => {
   });
 
   it("should return '-<old value>', '+<new value>' for 'null' and 'false' diff", () => {
-    expect(['-false', '+null']).toEqual(colorizeToArray({ __old: false, __new: null }));
+    console.log(colorizeToArray({ __old: false, __new: null }));
+    expect(colorizeToArray({ __old: false, __new: null })).toEqual(['-false', '+null']);
   });
 
   it("should return '-<removed key>: <removed value>' for an object diff with a removed key", () => {
@@ -28,19 +29,19 @@ describe('colorizeToArray', () => {
   });
 
   it("should return '+<added key>: <added value>' for an object diff with an added key", () => {
-    expect([' {', '+  foo: 42', ' }']).toEqual(colorizeToArray({ foo__added: 42 }));
+    expect(colorizeToArray({ foo__added: 42 })).toEqual([' {', '+  foo: 42', ' }']);
   });
 
   it("should return '+<added key>: <added value>' for an object diff with an added key with 'null' value", () => {
-    expect([' {', '+  foo: null', ' }']).toEqual(colorizeToArray({ foo__added: null }));
+    expect(colorizeToArray({ foo__added: null })).toEqual([' {', '+  foo: null', ' }']);
   });
 
   it("should return '+<added key>: <added value>' for an object diff with an added key with 'false' value", () => {
-    expect([' {', '+  foo: false', ' }']).toEqual(colorizeToArray({ foo__added: false }));
+    expect(colorizeToArray({ foo__added: false })).toEqual([' {', '+  foo: false', ' }']);
   });
 
   it("should return '+<added key>: <added stringified value>' for an object diff with an added key and a non-scalar value", () => {
-    expect([' {', '+  foo: {', '+    bar: 42', '+  }', ' }']).toEqual(colorizeToArray({ foo__added: { bar: 42 } }));
+    expect(colorizeToArray({ foo__added: { bar: 42 } })).toEqual([' {', '+  foo: {', '+    bar: 42', '+  }', ' }']);
   });
 
   it("should return ' <modified key>: <colorized diff>' for an object diff with a modified key", () => {
@@ -48,23 +49,23 @@ describe('colorizeToArray', () => {
   });
 
   it("should return '+<inserted item>' for an array diff", () => {
-    expect([' [', '   10', '+  20', '   30', ' ]']).toEqual(
+    expect(
       colorizeToArray([
         [' ', 10],
         ['+', 20],
         [' ', 30],
       ])
-    );
+    ).toEqual([' [', '   10', '+  20', '   30', ' ]']);
   });
 
   it("should return '-<deleted item>' for an array diff", () => {
-    expect([' [', '   10', '-  20', '   30', ' ]']).toEqual(
+    expect(
       colorizeToArray([
         [' ', 10],
         ['-', 20],
         [' ', 30],
       ])
-    );
+    ).toEqual([' [', '   10', '-  20', '   30', ' ]']);
   });
 
   it('should handle an array diff with subobject diff', () => {
