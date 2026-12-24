@@ -27,8 +27,9 @@
     "access": "public"
   },
   "scripts": {
-    "test": "mocha test/**/*.spec.js",
-    "test:coverage": "c8 mocha && open coverage/index.html",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,json,md}\"",
@@ -46,8 +47,8 @@
     "@commitlint/config-conventional": "^21.2.2",
     "@eslint/js": "^10.0.1",
     "@types/bun": "^1.4.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "c8": "^12.0.0",
-    "chai": "^6.2.2",
     "coffeescript": "^2.6.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-config-standard": "^17",
@@ -56,8 +57,8 @@
     "husky": "^9.1.7",
     "jscoverage": "^0.6.0",
     "lint-staged": "^17.5.1",
-    "mocha": "^11.8.0",
-    "prettier": "^3.9.6"
+    "prettier": "^3.9.6",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "*"
